@@ -2,7 +2,7 @@
 // run for a fixed number of steps, steered by a simple autopilot, so the
 // frame is what a real game looks like. Every scene re-seeds Math.random
 // from the same seed, so one seed stages one coherent run arc: the cover
-// is that run at 95 s, the boss shot is the same run continued to wave 5,
+// is that run at 70 s (wave 4, a non-boss swarm), the boss shot is the same run continued to wave 5,
 // and the scores can only rise along the arc. No fake overlays: the HUD,
 // the enemies and the score are the game's own.
 import { FIELD, STEP, waveComposition } from './config.js';
@@ -192,9 +192,11 @@ function stageShotInner(name, game) {
     }
     return 'over';
   }
-  // play: a real run, 95 s in, topped up to a busy frame.
+  // play: a real run, 70 s in — wave 4, a non-boss swarm: at 95 s the
+  // same run has already reached the wave-5 Leviathan, which is the
+  // boss shot's scene, so the cover must stop before the boss spawns.
   game.startRun();
-  runSteps(game, 95, true);
+  runSteps(game, 70, true);
   // Top the frame up from the current wave's composition: if the pilot
   // thinned the wave out, fresh hostiles join so the cover shows the swarm.
   const kinds = waveComposition(game.wave);

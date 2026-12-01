@@ -37,7 +37,7 @@ Kill the swarm, grab the cores they drop — cores are worth more the higher you
 
 ## Screenshots
 
-`shots.json` lists the four shots; each is a real render of the game's own code, staged deterministically with `?shot=` + `&seed=6` (`play` wave 5 mid-swarm, `boss` wave 5 boss fight, `upgrades` the hangar after a played run, `end` game over with final score).
+`shots.json` lists the four shots; each is a real render of the game's own code, staged deterministically with `?shot=` + `&seed=6` (`play` wave 4 mid-swarm, `boss` wave 5 boss fight, `upgrades` the hangar after a played run, `end` game over with final score).
 
 ---
 

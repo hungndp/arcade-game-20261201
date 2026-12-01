@@ -628,7 +628,10 @@ export class Renderer {
   drawUpgrades(game) {
     const ctx = this.ctx;
     const save = game.save;
-    ctx.fillStyle = 'rgba(4,6,18,0.92)';
+    // Fully opaque panel: the title screen behind it must not bleed
+    // through (it used to ghost "NOVA NET" / "PRESS ENTER OR CLICK TO
+    // LAUNCH" over the hangar's own text).
+    ctx.fillStyle = '#040612';
     ctx.fillRect(140, 90, 1000, 620);
     ctx.strokeStyle = '#4dd7ff';
     ctx.lineWidth = 2;
